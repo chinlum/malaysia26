@@ -14,6 +14,8 @@
       --primary: #0f766e;
       --primary-dark: #115e59;
       --primary-light: #ccfbf1;
+      --stay-accent: #15803d;
+      --stay-bg-left: #dcfce7;
       --text-main: #1e293b;
       --text-muted: #475569;
       --border: #cbd5e1;
@@ -38,13 +40,11 @@
       padding-bottom: 40px;
     }
 
-    /* Larger font scaling for Chinese mode (elderly-friendly readability) */
     body.lang-zh {
       font-size: 19px;
       line-height: 1.7;
     }
 
-    /* Sticky Top Header */
     header {
       position: sticky;
       top: 0;
@@ -86,14 +86,8 @@
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
-      transition: transform 0.1s ease;
     }
 
-    .lang-toggle:active {
-      transform: scale(0.96);
-    }
-
-    /* Sticky Horizontal Date Bar */
     .date-nav-wrapper {
       background-color: #ffffff;
       border-bottom: 1px solid var(--border);
@@ -123,7 +117,6 @@
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     body.lang-zh .day-pill {
@@ -138,14 +131,12 @@
       box-shadow: 0 2px 5px rgba(15, 118, 110, 0.25);
     }
 
-    /* Main Container */
     main {
       max-width: 720px;
       margin: 0 auto;
       padding: 16px 14px;
     }
 
-    /* Today Jump Banner */
     .today-banner {
       display: none;
       align-items: center;
@@ -174,7 +165,6 @@
       cursor: pointer;
     }
 
-    /* Day Header Card */
     .day-header-card {
       background-color: var(--bg-card);
       border-radius: 14px;
@@ -222,7 +212,6 @@
       font-size: 1.05rem;
     }
 
-    /* Two-Column Schedule Table */
     .schedule-card {
       background-color: var(--bg-card);
       border-radius: 14px;
@@ -233,12 +222,12 @@
 
     .schedule-row {
       display: grid;
-      grid-template-columns: 118px 1fr;
+      grid-template-columns: 105px 1fr;
       border-bottom: 1px solid var(--border);
     }
 
     body.lang-zh .schedule-row {
-      grid-template-columns: 104px 1fr;
+      grid-template-columns: 98px 1fr;
     }
 
     .schedule-row:last-child {
@@ -263,8 +252,7 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 4px;
-      font-size: 0.92rem;
-      word-break: break-word;
+      font-size: 0.95rem;
     }
 
     .schedule-row.is-meal .col-left {
@@ -273,8 +261,8 @@
     }
 
     .schedule-row.is-stay .col-left {
-      background-color: #dcfce7;
-      color: #166534;
+      background-color: var(--stay-bg-left);
+      color: var(--stay-accent);
     }
 
     body.lang-zh .col-left {
@@ -296,6 +284,14 @@
       color: var(--text-main);
     }
 
+    .activity-text ul {
+      padding-left: 18px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     .tbc-tag {
       display: inline-block;
       background-color: #e2e8f0;
@@ -305,6 +301,17 @@
       border-radius: 6px;
       font-size: 0.85em;
       margin-right: 4px;
+    }
+
+    .confirmed-tag {
+      display: inline-block;
+      background-color: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.85em;
+      margin-left: 4px;
     }
 
     .tip-box {
@@ -335,7 +342,6 @@
       border-radius: 8px;
       font-size: 0.85rem;
       font-weight: 600;
-      transition: background-color 0.15s ease;
     }
 
     body.lang-zh .map-btn {
@@ -343,11 +349,6 @@
       padding: 7px 12px;
     }
 
-    .map-btn:hover, .map-btn:active {
-      background-color: #dbeafe;
-    }
-
-    /* Bottom Prev / Next Navigation */
     .bottom-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -365,7 +366,6 @@
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-      transition: all 0.15s ease;
     }
 
     body.lang-zh .nav-btn {
@@ -402,7 +402,7 @@
   <main>
     <div class="today-banner" id="todayBanner">
       <span id="todayBannerText">Viewing another day</span>
-      <button class="today-btn" id="jumpTodayBtn">Today</button>
+      <button class="today-btn" id="jumpTodayBtn">Jump to Today</button>
     </div>
 
     <div class="day-header-card">
@@ -434,7 +434,7 @@
           afternoon: { label: "Afternoon", icon: "☀️" },
           dinner: { label: "Dinner", icon: "🍽️" },
           night: { label: "Night", icon: "🌙" },
-          accommodation: { label: "Stay", icon: "🏨" }
+          stay: { label: "Stay", icon: "🏨" }
         }
       },
       zh: {
@@ -450,7 +450,7 @@
           afternoon: { label: "下午", icon: "☀️" },
           dinner: { label: "晚餐", icon: "🍽️" },
           night: { label: "晚上", icon: "🌙" },
-          accommodation: { label: "住宿", icon: "🏨" }
+          stay: { label: "住宿", icon: "🏨" }
         }
       }
     };
@@ -464,8 +464,8 @@
         route: { en: "Singapore ➔ Yong Peng ➔ Genting Highlands", zh: "新加坡 ➔ 永平 ➔ 云顶高原" },
         schedule: {
           morning: {
-            en: "Depart Singapore early via the Tuas Second Link or Woodlands Causeway to beat the morning customs rush. Drive north along the North-South Expressway (E2).",
-            zh: "提早从新加坡出发，经大士第二通道或兀兰关卡过关以避开早高峰。沿南北大道（E2）一路向北行驶。",
+            en: "Depart Singapore early via Tuas Second Link or Woodlands Causeway and travel north along the North-South Expressway (E2).",
+            zh: "提早从新加坡出发经大士第二通道或兀兰关卡过关，沿南北大道（E2）一路向北。",
             maps: []
           },
           lunch: {
@@ -477,12 +477,9 @@
             ]
           },
           afternoon: {
-            en: "Re-enter the E2 north and transition onto the Karak Expressway (E8) to ascend Genting Highlands. If making good time before check-in, stop along the mountain road to explore Chin Swee Caves Temple, its nine-storey pagoda, and cool cloud views. Afterward, drive to Antara Genting Entertainment Suite M6, park in the residential garage, and complete self-check-in via the lockbox before dinner.",
-            zh: "返回高速继续北上，转入加叻大道（E8）沿盘山公路开往云顶高原。如果入住前时间充裕，可在上山途中顺道游览「清水岩庙」，欣赏九层万佛塔与云海山景。随后在晚餐前抵达 Antara Genting 娱乐套房 M6，将车停入公寓停车场并使用密码锁办理自助入住。",
-            maps: [
-              { labelEn: "Chin Swee Caves Temple", labelZh: "清水岩庙", query: "Chin Swee Caves Temple Genting Highlands" },
-              { labelEn: "Antara Genting", labelZh: "Antara Genting 公寓", query: "Antara Genting Highlands" }
-            ]
+            en: "Ascend Karak Expressway (E8) up to Genting Highlands and complete self-check-in at Antara Genting Entertainment Suite M6 via lockbox before dinner.",
+            zh: "沿加叻大道（E8）上山抵达云顶高原，晚餐前前往 Antara Genting 娱乐套房 M6 使用密码锁办理自助入住。",
+            maps: []
           },
           dinner: {
             en: "Ramen Mob (G14 & 14A, Genting Highlands).",
@@ -492,15 +489,15 @@
             ]
           },
           night: {
-            en: "Return to the suite after dinner to unwind and enjoy the residence facilities, including the private balcony jacuzzi and high-altitude cloud views.",
-            zh: "晚餐后返回套房放松休息，尽情享用公寓设施，在露台私家露天按摩浴缸俯瞰高空云海山景。",
+            en: "Unwind at the suite facilities—enjoy the private balcony jacuzzi and high-altitude cloud views.",
+            zh: "在套房内放松享用设施，泡私家露天按摩浴缸并欣赏高空云海山景。",
             maps: []
           },
-          accommodation: {
-            en: "<strong>3BR 8–10Pax Antara Genting Entertainment Suite M6</strong> (Hosted by JH Home · Check-in 3:00 PM).",
-            zh: "<strong>Antara Genting 娱乐套房 M6（三卧）</strong>（房东 JH Home · 下午 3:00 入住）。",
+          stay: {
+            en: "<strong>3BR 8–10Pax Antara Genting Entertainment Suite M6</strong> (Hosted by JH Home · Check-out: Fri, 11 Dec 12:00 PM).",
+            zh: "<strong>Antara Genting 娱乐套房 M6（3卧房）</strong>（房东 JH Home · 退房时间：12月11日 周五 12:00 PM）。",
             maps: [
-              { labelEn: "Antara Genting", labelZh: "Antara Genting 导航", query: "Antara Genting Highlands" }
+              { labelEn: "Antara Genting", labelZh: "Antara Genting 公寓", query: "Antara Genting Highlands" }
             ]
           }
         }
@@ -510,46 +507,49 @@
         pill: { en: "Day 2 (10 Dec)", zh: "第2天 (12月10日)" },
         phase: { en: "Phase 1: The Mountain & Forest Pathways", zh: "第一阶段：高山与森林之旅" },
         title: { en: "Day 2 · Thu, 10 Dec 2026", zh: "第2天 · 2026年12月10日（星期四）" },
-        route: { en: "Full Day in Genting Highlands (No Driving)", zh: "云顶高原全天游玩（无需开车）" },
+        route: { en: "Genting SkyWorlds Theme Park & Evening Chin Swee Temple", zh: "云顶天城世界主题乐园 ➔ 傍晚清水岩庙" },
         schedule: {
           morning: {
-            en: "Leave the car parked. Walk across the direct link-bridge into SkyAvenue and spend the morning enjoying outdoor rides at Genting SkyWorlds Theme Park or indoor attractions at Skytropolis.",
-            zh: "无需开车，直接步行通过专属室内连廊进入云天大道（SkyAvenue），畅玩「云顶天城世界主题乐园（Genting SkyWorlds）」户外设施或「天城室内游乐园（Skytropolis）」。",
+            en: "Walk via link-bridge to <strong>Genting SkyWorlds</strong> before <strong>10:00 AM</strong> opening and get your 5yo's <strong>110 cm wristband</strong>. Walk straight past the front gates to the middle/back zones to clear popular outdoor rides via <strong>Standby</strong>:<ul><li><strong>10:00 AM – Ice Age: Expedition Thin Ice</strong> (<em>Ice Age</em> · 5yo: <strong>YES</strong>, 110 cm) — Ride first as a full group of 8.</li><li><strong>10:25 AM – Andromeda Base:</strong> Thrill-seekers (122 cm+) ride <strong>Terraform Tower Challenge</strong> (5yo: <strong>NO</strong>) while 5yo + adult ride <strong>Alpha Fighter Pilots</strong> (5yo: <strong>YES</strong>, 107 cm) &amp; <strong>ESD Global Defender</strong> (5yo: <strong>YES</strong>, 110 cm).</li><li><strong>10:50 AM – Outdoor Family/Kiddie Loop</strong> before afternoon rain: <strong>Sid's Rock 'N' Slide</strong> (5yo: <strong>YES</strong>), <strong>Samba Gliders</strong> (120 cm · 5yo: <strong>NO</strong>, use Rider Switch), <strong>Rio Carnaval Chaos!</strong> (90 cm · 5yo: <strong>YES</strong>), <strong>Blue Sky Carousel</strong> (5yo: <strong>YES</strong>), <strong>Bigweld's Zeppelins</strong> (5yo: <strong>YES</strong>), &amp; <strong>Epic Hummingbird Flyers</strong> (90 cm · 5yo: <strong>YES</strong>).</li></ul>",
+            zh: "<strong>上午 10:00 开园前</strong>经室内连廊步行抵达<strong>云顶天城世界（Genting SkyWorlds）</strong>，先为5岁小朋友测量领取 <strong>110 cm 手环</strong>。避开前门人群直奔中后区，趁早排队游玩户外热门项目：<ul><li><strong>10:00 AM – 冰川时代：冰原历险（Expedition Thin Ice）</strong>（5岁：<strong>可玩</strong>，110 cm）— 全家8人一起先玩。</li><li><strong>10:25 AM – 仙女座基地（Andromeda Base）：</strong>大孩子/成人（122 cm+）玩<strong>太空发射塔（Terraform Tower Challenge）</strong>（5岁：<strong>不可</strong>）；5岁小朋友与家长同时玩<strong>阿尔法战斗机</strong>（107 cm · <strong>可玩</strong>）与 <strong>ESD 全球防卫者</strong>（110 cm · <strong>可玩</strong>）。</li><li><strong>10:50 AM – 户外亲子小循环</strong>（赶在午后下雨前）：<strong>树懒摇摆船</strong>（<strong>可玩</strong>）、<strong>森巴滑翔机</strong>（120 cm · 5岁<strong>不可</strong>，可用 Rider Switch 轮流玩）、<strong>里约狂欢旋转杯</strong>（90 cm · <strong>可玩</strong>）、<strong>蓝天旋转木马</strong>（<strong>可玩</strong>）、<strong>大焊飞艇</strong>（<strong>可玩</strong>）及<strong>森林蜂鸟飞车</strong>（90 cm · <strong>可玩</strong>）。</li></ul>",
+            tipEn: "Footwear Rule: Covered shoes (or sandals with a secure heel strap) are mandatory on rides—bare feet and loose slippers are not allowed.",
+            tipZh: "鞋履规定：乘坐游乐设施必须穿包鞋（或带后跟扣带的凉鞋），禁止赤脚或穿拖鞋。",
             maps: [
               { labelEn: "Genting SkyWorlds", labelZh: "云顶天城世界", query: "Genting SkyWorlds Theme Park" }
             ]
           },
           lunch: {
-            en: "<span class='tbc-tag'>TBC</span> Dining inside Genting SkyWorlds / Skytropolis / SkyAvenue.",
-            zh: "<span class='tbc-tag'>待定 (TBC)</span> 于云顶天城世界 / 室内游乐园 / 云天大道内用餐。",
+            en: "<span class='tbc-tag'>TBC</span> Inside Genting SkyWorlds (<em>Buck's Cafe</em> / <em>Classic Double</em>) or step out to <strong>SkyAvenue</strong> (register facial scan/handstamp at the exit gate for re-entry).",
+            zh: "<span class='tbc-tag'>待定 (TBC)</span> 园内餐厅（<em>Buck's Cafe</em> / <em>Classic Double</em>）或出园前往<strong>云天大道（SkyAvenue）</strong>用餐（出园前请在闸口登记人脸识别/盖手印以便再次入园）。",
             maps: []
           },
           afternoon: {
-            en: "Continue enjoying the theme park attractions, or take the Awana SkyWay cable car down for a relaxed cultural visit to Chin Swee Caves Temple (if not visited on Day 1).",
-            zh: "继续体验主题乐园项目，或搭乘云天缆车（Awana SkyWay）下山，轻松游览风景秀丽的清水岩庙（若第1天未前往）。",
-            maps: [
-              { labelEn: "Awana SkyWay", labelZh: "云天缆车站", query: "Awana SkyWay SkyAvenue Station" }
-            ]
+            en: "<strong>Weather-Proof Indoor VQ Blitz</strong> (pre-book all 3 Virtual Queue slots in the SkyWorlds app so afternoon rain won't disrupt your plans):<ul><li><strong>VQ #1 (1:30 PM – 2:00 PM):</strong> <em>Invasion of the Planet of the Apes</em> (<em>Liberty Lane</em>, indoor 3D · 5yo: <strong>YES</strong>, 110 cm).</li><li><strong>VQ #2 (2:30 PM – 3:00 PM):</strong> <em>Night at the Museum: Midnight Mayhem</em> (<em>Central Park</em>, indoor 3D shooter · 5yo: <strong>YES</strong>, 110 cm).</li><li><strong>VQ #3 (3:30 PM – 4:00 PM):</strong> <em>Epic Voyage to Moonhaven</em> (<em>Epic</em>, indoor boat · 5yo: <strong>YES</strong>, 90 cm) <strong>OR</strong> <em>Independence Day: Defiance</em> (<em>Central Park</em>, 125 cm · 5yo: <strong>NO</strong>, use Rider Switch).</li></ul>",
+            zh: "<strong>午后室内快速通道（VQ）连刷</strong>（提前在 SkyWorlds App 预约好3个 VQ 时段，即使午后下雨也不受影响）：<ul><li><strong>VQ #1（1:30 PM – 2:00 PM）：</strong><em>猩球崛起：猿人入侵</em>（室内3D · 5岁：<strong>可玩</strong>，110 cm）。</li><li><strong>VQ #2（2:30 PM – 3:00 PM）：</strong><em>博物馆奇妙夜：午夜狂欢</em>（室内3D射击 · 5岁：<strong>可玩</strong>，110 cm）。</li><li><strong>VQ #3（3:30 PM – 4:00 PM）：</strong><em>森林王国奇幻漂流</em>（室内船游 · 5岁：<strong>可玩</strong>，90 cm）<strong>或</strong> <em>独立日：反击</em>（125 cm · 5岁：<strong>不可</strong>，可用 Rider Switch）。</li></ul>",
+            tipEn: "Extra VQ & Rain Backup: Check the app right after scanning VQ #1 for any bonus late-afternoon VQ drops. Mammoth Fun Zone (Ice Age) is also a great covered play area for your 5yo.",
+            tipZh: "额外 VQ 与雨天备选：刷完第1个 VQ 后可刷新 App 看看是否有傍晚额外名额；冰川时代区的 Mammoth Fun Zone 也是很棒的室内/遮蔽儿童游乐区。",
+            maps: []
           },
           dinner: {
-            en: "Beauty in the Pot at SkyAvenue (Reservation confirmed).",
-            zh: "云天大道「美滋锅（Beauty in the Pot）」（已预订）。",
+            en: "<strong>Beauty in the Pot</strong> at SkyAvenue <span class='confirmed-tag'>Confirmed</span> (after returning from Chin Swee Caves Temple).",
+            zh: "云天大道「美滋锅（Beauty in the Pot）」<span class='confirmed-tag'>已预订</span>（游览清水岩庙返回后享用）。",
             maps: [
               { labelEn: "Beauty in the Pot SkyAvenue", labelZh: "美滋锅 SkyAvenue", query: "Beauty in the Pot SkyAvenue Genting" }
             ]
           },
           night: {
-            en: "Explore the evening lights and shops inside SkyAvenue lifestyle mall before walking back over the link-bridge for a second night on the mountain.",
-            zh: "在云天大道购物中心悠闲夜逛，随后步行走回公寓休息，在云顶度过第二个夜晚。",
+            en: "Exit SkyWorlds right at <strong>6:00 PM</strong> closing, walk to <strong>SkyAvenue Station (Level 4)</strong>, and scan your Pelago QR voucher directly at the turnstile to ride the <strong>Awana SkyWay</strong> down to <strong>Chin Swee Caves Temple</strong> (open until 11:00 PM). Admire the illuminated nine-storey pagoda and twilight mountain views before riding back up to SkyAvenue for dinner and returning to your suite.",
+            zh: "<strong>傍晚 6:00</strong> 闭园准时离开 SkyWorlds，步行至<strong>云天大道缆车站（SkyAvenue Station 4楼）</strong>，直接扫描 Pelago 电子凭证二维码乘搭<strong>云天缆车（Awana SkyWay）</strong>下山前往<strong>清水岩庙</strong>（开放至晚上 11:00）。欣赏亮灯的九层万佛塔与暮色山景后，搭缆车返回云天大道享用晚餐并走回公寓。",
             maps: [
-              { labelEn: "SkyAvenue Genting", labelZh: "云天大道", query: "SkyAvenue Genting Highlands" }
+              { labelEn: "Awana SkyWay Station", labelZh: "云天缆车站", query: "Awana SkyWay SkyAvenue Station" },
+              { labelEn: "Chin Swee Caves Temple", labelZh: "清水岩庙", query: "Chin Swee Caves Temple Genting Highlands" }
             ]
           },
-          accommodation: {
-            en: "<strong>3BR 8–10Pax Antara Genting Entertainment Suite M6</strong> (Night 2 · Checkout Fri 12:00 PM).",
-            zh: "<strong>Antara Genting 娱乐套房 M6（三卧）</strong>（第2晚 · 周五中午 12:00 退房）。",
+          stay: {
+            en: "<strong>3BR 8–10Pax Antara Genting Entertainment Suite M6</strong> (Night 2 of 2).",
+            zh: "<strong>Antara Genting 娱乐套房 M6（3卧房）</strong>（第2晚）。",
             maps: [
-              { labelEn: "Antara Genting", labelZh: "Antara Genting 导航", query: "Antara Genting Highlands" }
+              { labelEn: "Antara Genting", labelZh: "Antara Genting 公寓", query: "Antara Genting Highlands" }
             ]
           }
         }
@@ -557,53 +557,46 @@
       {
         isoDate: "2026-12-11",
         pill: { en: "Day 3 (11 Dec)", zh: "第3天 (12月11日)" },
-        phase: { en: "Phase 1: The Mountain & Forest Pathways", zh: "第一阶段：高山与森林之旅" },
+        phase: { en: "Phase 2: Kuala Lumpur (Car-Free)", zh: "第二阶段：吉隆坡畅玩（无车版）" },
         title: { en: "Day 3 · Fri, 11 Dec 2026", zh: "第3天 · 2026年12月11日（星期五）" },
-        route: { en: "Genting ➔ Kanching Waterfalls ➔ Batu Caves ➔ KL", zh: "云顶高原 ➔ 甘清瀑布 ➔ 黑风洞 ➔ 吉隆坡" },
+        route: { en: "Antara Facilities ➔ Transfer to KL ➔ Bukit Bintang & Attic Bar", zh: "享用 Antara 设施 ➔ 专车前往吉隆坡 ➔ 武吉免登 & Attic Bar" },
         schedule: {
           morning: {
-            en: "Check out of Antara Genting and drive down toward Rawang via Federal Route 1. Park inside the gated lot (RM 5) at Kanching Eco Forest Park and take a dry hike along the paved concrete trails up to Level 3 or 4 waterfalls.",
-            zh: "办理退房并驾车下山，沿1号联邦公路向吉隆坡方向行驶。将车停在「甘清康乐森林瀑布（Kanching Eco Forest Park）」有门禁停车场（RM 5），沿铺设好的水泥小径徒步至第3或第4层瀑布观赏拍照。",
-            tipEn: "Tip: Keep all belongings zipped away—wild macaques like to snatch loose bags.",
-            tipZh: "提示：随身物品需拉好拉链，防止被野生猕猴抢夺。",
-            maps: [
-              { labelEn: "Kanching Eco Forest Park", labelZh: "甘清森林瀑布", query: "Kanching Eco Forest Park Rawang" }
-            ]
+            en: "Relax and enjoy the facilities at <strong>Antara Genting</strong> (swimming pool, sky bridge, and recreation areas) before checking out at <strong>12:00 PM</strong> and boarding your booked <strong>Genting ➔ KL private van transfer</strong> straight to Bukit Bintang.",
+            zh: "早上在 <strong>Antara Genting</strong> 悠闲享用公寓设施（泳池、空中连廊及休闲区），<strong>中午 12:00</strong> 办理退房后乘坐已预订的<strong>云顶 ➔ 吉隆坡包车</strong>直达武吉免登。",
+            maps: []
           },
           lunch: {
-            en: "Lan Je Kitchen in Selayang (approx. 10 minutes down the road from Kanching).",
-            zh: "士拉央「兰姐清蒸非洲鱼（Lan Je Kitchen）」（距离甘清瀑布约10分钟车程）。",
+            en: "<span class='tbc-tag'>TBC</span> Bukit Bintang area (Fahrenheit88 / Pavilion KL / Lot 10 Hutong) after dropping bags at the condo.",
+            zh: "<span class='tbc-tag'>待定 (TBC)</span> 抵达公寓放下行李后，于武吉免登商圈（飞轮海88 / 巴比伦广场 / 十号胡同）享用午餐。",
             maps: [
-              { labelEn: "Lan Je Kitchen Selayang", labelZh: "士拉央兰姐", query: "Lan Je Steamed Fish Selayang" }
+              { labelEn: "Lot 10 Hutong", labelZh: "十号胡同", query: "Lot 10 Hutong Kuala Lumpur" }
             ]
           },
           afternoon: {
-            en: "Drive 20 minutes to Batu Caves, climb the 272 rainbow-colored stairs, and explore the limestone cathedral caverns guarded by the giant golden Lord Murugan statue. Drive south into KL before Friday rush hour and check in at Fahrenheit88 Condominium (park in the basement garage, register with security, and collect keys from the mailbox) before dinner.",
-            zh: "驱车20分钟前往「黑风洞（Batu Caves）」，攀登272级彩虹天梯并参观石灰岩神庙洞穴与金色战神像。随后赶在周五晚高峰前驶入吉隆坡市区，在晚餐前入住「飞轮海88公寓（Fahrenheit88）」（停入地下停车场、安保登记并从信箱取钥匙）。",
-            maps: [
-              { labelEn: "Batu Caves", labelZh: "黑风洞", query: "Batu Caves Selangor" },
-              { labelEn: "Fahrenheit88 KL", labelZh: "飞轮海88公寓", query: "Fahrenheit88 Kuala Lumpur" }
-            ]
-          },
-          dinner: {
-            en: "<span class='tbc-tag'>TBC</span> Pavilion KL / Fahrenheit88 area in Bukit Bintang (on foot).",
-            zh: "<span class='tbc-tag'>待定 (TBC)</span> 武吉免登商圈（巴比伦广场 Pavilion KL / 飞轮海88 附近，纯步行）。",
+            en: "Complete check-in at <strong>Fahrenheit88 Condominium</strong> (3:00 PM onwards), unpack, rest, and enjoy a relaxed afternoon browsing <strong>Pavilion KL / Fahrenheit88</strong> on foot.",
+            zh: "下午 3:00 后办理<strong>飞轮海88公寓（Fahrenheit88）</strong>入住手续，整理行李稍作休息，随后纯步行悠闲逛逛巴比伦广场与飞轮海88。",
             maps: [
               { labelEn: "Pavilion KL", labelZh: "巴比伦广场", query: "Pavilion Kuala Lumpur" }
             ]
           },
+          dinner: {
+            en: "<span class='tbc-tag'>TBC</span> Pavilion KL / Fahrenheit88 area in Bukit Bintang (on foot).",
+            zh: "<span class='tbc-tag'>待定 (TBC)</span> 武吉免登商圈（巴比伦广场 / 飞轮海88 一带，纯步行）。",
+            maps: []
+          },
           night: {
-            en: "Enjoy a relaxed night stroll around the lively Bukit Bintang shopping and entertainment district completely on foot.",
-            zh: "晚餐后在繁华热闹的武吉免登商圈（Bukit Bintang）纯步行悠闲夜逛。",
+            en: "<ul><li><strong>CL &amp; Val (10:00 PM):</strong> Meet MND colleagues at <strong>The Attic Bar</strong> (Chinatown, ~10 mins Grab from Bukit Bintang, ~RM 9–14 each way).</li><li><strong>Rest of the family:</strong> Chill and relax back at the Fahrenheit88 condo.</li></ul>",
+            zh: "<ul><li><strong>CL &amp; Val（晚上 10:00）：</strong>搭乘 Grab（约10分钟，单程约 RM 9–14）前往茨厂街 <strong>The Attic Bar</strong> 与 MND 同事聚会。</li><li><strong>其余家人：</strong>在飞轮海88公寓轻松休息。</li></ul>",
             maps: [
-              { labelEn: "Bukit Bintang", labelZh: "武吉免登商圈", query: "Bukit Bintang Kuala Lumpur" }
+              { labelEn: "The Attic Bar KL", labelZh: "The Attic Bar", query: "The Attic Bar Jalan Balai Polis Kuala Lumpur" }
             ]
           },
-          accommodation: {
-            en: "<strong>Fahrenheit88 | 3BR Huge & Cozy | Prime Location</strong> (Hosted by Jia Wei · Check-in 3:00 PM).",
-            zh: "<strong>飞轮海88公寓（Fahrenheit88 三卧）</strong>（房东 Jia Wei · 下午 3:00 入住）。",
+          stay: {
+            en: "<strong>Fahrenheit88 | 3BR Huge &amp; Cozy | Prime Location</strong> (Hosted by Jia Wei · Check-in: Fri, 11 Dec 3:00 PM · Check-out: Tue, 15 Dec 12:00 PM).",
+            zh: "<strong>飞轮海88公寓（Fahrenheit88 · 3卧房）</strong>（房东 Jia Wei · 入住：12月11日 3:00 PM · 退房：12月15日 12:00 PM）。",
             maps: [
-              { labelEn: "Fahrenheit88 KL", labelZh: "飞轮海88 导航", query: "Fahrenheit88 Kuala Lumpur" }
+              { labelEn: "Fahrenheit88 KL", labelZh: "飞轮海88公寓", query: "Fahrenheit88 Kuala Lumpur" }
             ]
           }
         }
@@ -611,13 +604,13 @@
       {
         isoDate: "2026-12-12",
         pill: { en: "Day 4 (12 Dec)", zh: "第4天 (12月12日)" },
-        phase: { en: "Phase 2: Traffic-Free Kuala Lumpur", zh: "第二阶段：吉隆坡深度畅玩" },
+        phase: { en: "Phase 2: Kuala Lumpur (Car-Free)", zh: "第二阶段：吉隆坡畅玩（无车版）" },
         title: { en: "Day 4 · Sat, 12 Dec 2026", zh: "第4天 · 2026年12月12日（星期六）" },
-        route: { en: "Chinatown, Heritage Temples, Thean Hou Temple & Night Market", zh: "茨厂街、文化古庙、天后宫日落 ➔ 周六限定夜市" },
+        route: { en: "Chinatown, Heritage Temples & Saturday Night Market", zh: "茨厂街、文化古庙 ➔ 天后宫日落 ➔ 周六夜市" },
         schedule: {
           morning: {
-            en: "Take the Kajang Line MRT from Bukit Bintang (Entrance F) 2 stops to Pasar Seni Station (RM 1.30). Walk into Chinatown's Petaling Street and explore the heritage street art alleyway of Kwai Chai Hong.",
-            zh: "从武吉免登 MRT 站（F入口）搭乘加影线坐2站至中央艺术坊站（Pasar Seni，票价 RM 1.30）。步行进入茨厂街（Petaling Street）并游览充满怀旧壁画的「鬼仔巷（Kwai Chai Hong）」。",
+            en: "Walk to <strong>Bukit Bintang MRT Station (Entrance F)</strong> and ride the Kajang Line 2 stops to <strong>Pasar Seni MRT</strong> (RM 1.30). Explore <strong>Petaling Street</strong> and the heritage street art alleyway of <strong>Kwai Chai Hong</strong>.",
+            zh: "步行至<strong>武吉免登 MRT 站（F入口）</strong>，搭乘加影线坐2站至中央艺术坊站（Pasar Seni，票价 RM 1.30）。游览茨厂街（Petaling Street）与怀旧壁画街「鬼仔巷（Kwai Chai Hong）」。",
             maps: [
               { labelEn: "Kwai Chai Hong", labelZh: "鬼仔巷", query: "Kwai Chai Hong Kuala Lumpur" },
               { labelEn: "Petaling Street", labelZh: "茨厂街", query: "Petaling Street Kuala Lumpur" }
@@ -629,8 +622,8 @@
             maps: []
           },
           afternoon: {
-            en: "Walk along Jalan Tun H.S. Lee to visit Kwong Siew Temple and Sri Mahamariamman Temple, then browse air-conditioned shops at Central Market. Take the MRT 2 stops back to Bukit Bintang to drop bags, then drive 15 minutes up to Thean Hou Temple for sunset views under glowing red lanterns before returning to park at Fahrenheit88.",
-            zh: "步行游览百年古庙「广肇会馆关帝庙」与「马里安曼兴都庙」，再到「中央艺术坊」逛冷气手信店。搭 MRT 返回武吉免登放下购物袋后，傍晚自驾15分钟驶上山顶「天后宫」欣赏数百盏红灯笼下的日落全景，随后开车返回飞轮海88停好车。",
+            en: "Walk 5 minutes along Jalan Tun H.S. Lee to visit <strong>Kwong Siew Temple</strong> and <strong>Sri Mahamariamman Temple</strong> (<em>remove footwear at entrance</em>), then browse air-conditioned shops at <strong>Central Market (Pasar Seni)</strong>. Take the MRT 2 stops back to Bukit Bintang to drop shopping bags, then book <strong>two standard 4-seater Grabs</strong> (~15 mins, ~RM 10–14/car) up to <strong>Thean Hou Temple</strong> for sunset (~7:05 PM) under hundreds of glowing red lanterns.",
+            zh: "步行5分钟参观百年古庙「广肇会馆关帝庙」与「马里安曼兴都庙」（<em>入庙需脱鞋</em>），再到冷气十足的「中央艺术坊（Central Market）」选购手信。搭 MRT 回武吉免登放下购物袋后，预订<strong>两辆标准4座 Grab</strong>（约15分钟，每辆约 RM 10–14）前往<strong>天后宫</strong>欣赏日落（约 7:05 PM）与红灯笼夜景。",
             maps: [
               { labelEn: "Sri Mahamariamman Temple", labelZh: "马里安曼兴都庙", query: "Sri Mahamariamman Temple Kuala Lumpur" },
               { labelEn: "Central Market KL", labelZh: "中央艺术坊", query: "Central Market Kuala Lumpur" },
@@ -638,22 +631,25 @@
             ]
           },
           dinner: {
-            en: "Jalan Tuanku Abdul Rahman (TAR) Saturday Pasar Malam — street food feast (apam balik, keropok lekor, and local snacks).",
-            zh: "东姑阿都拉曼路周六限定夜市（Jalan TAR Pasar Malam）扫荡当地特色小吃（如曼煎粿、炸鱼条等）。",
+            en: "Request <strong>two 4-seater Grabs</strong> around <strong>7:15 PM</strong> straight from Thean Hou Temple to <strong>Jalan Tuanku Abdul Rahman (TAR) Saturday Pasar Malam</strong> for a street food feast (apam balik, keropok lekor).",
+            zh: "约 <strong>7:15 PM</strong> 从天后宫预订<strong>两辆4座 Grab</strong> 直达<strong>东姑阿都拉曼路周六限定夜市（Jalan TAR Pasar Malam）</strong>扫荡地道小吃（曼煎粿、炸鱼条等）。",
+            tipEn: "Backup Plan: If hill Grab pickups are slow at 7:20 PM, check AirAsia MOVE/Bolt, ask the temple guard for a taxi, or walk 10 mins downhill along Persiaran Endah to Tun Sambanthan Monorail Station (direct line to Medan Tuanku [8 stops] or Bukit Bintang [4 stops]).",
+            tipZh: "备用方案：若 7:20 PM 山顶较难叫车，可尝试 AirAsia MOVE / Bolt、请庙方保安代叫德士，或沿 Persiaran Endah 步行下山约10分钟至 Tun Sambanthan 单轨火车站（直达 Medan Tuanku 夜市站 [8站] 或武吉免登 [4站]）。",
             maps: [
-              { labelEn: "Jalan TAR Night Market", labelZh: "Jalan TAR 周六夜市", query: "Pasar Malam Jalan Tuanku Abdul Rahman Kuala Lumpur" }
+              { labelEn: "Jalan TAR Night Market", labelZh: "Jalan TAR 周六夜市", query: "Pasar Malam Jalan Tuanku Abdul Rahman Kuala Lumpur" },
+              { labelEn: "Tun Sambanthan Monorail", labelZh: "Tun Sambanthan 单轨站", query: "Tun Sambanthan Monorail Station" }
             ]
           },
           night: {
-            en: "Take the MRT/LRT (Bukit Bintang ➔ Merdeka ➔ Plaza Rakyat ➔ Bandaraya) to enjoy the bustling Saturday-only Jalan TAR Night Market shopping and street atmosphere before riding back to Bukit Bintang.",
-            zh: "搭乘地铁/轻快铁（武吉免登 ➔ Merdeka ➔ Plaza Rakyat ➔ Bandaraya）逛热闹的周六限定夜市，感受当地夜生活氛围后搭车返回公寓。",
+            en: "Finish exploring the Saturday Night Market and take <strong>two Grabs</strong> or the <strong>LRT/MRT</strong> (<em>Bandaraya ➔ Plaza Rakyat ➔ Merdeka ➔ Bukit Bintang</em>) back to Fahrenheit88.",
+            zh: "逛完周六夜市后，搭乘<strong>两辆 Grab</strong> 或 <strong>LRT/MRT</strong>（<em>Bandaraya ➔ Plaza Rakyat ➔ Merdeka ➔ Bukit Bintang</em>）返回飞轮海88公寓。",
             maps: []
           },
-          accommodation: {
-            en: "<strong>Fahrenheit88 | 3BR Huge & Cozy | Prime Location</strong> (Night 2).",
-            zh: "<strong>飞轮海88公寓（Fahrenheit88 三卧）</strong>（第2晚）。",
+          stay: {
+            en: "<strong>Fahrenheit88 | 3BR Huge &amp; Cozy | Prime Location</strong> (Night 2 of 4).",
+            zh: "<strong>飞轮海88公寓（Fahrenheit88 · 3卧房）</strong>（第2晚）。",
             maps: [
-              { labelEn: "Fahrenheit88 KL", labelZh: "飞轮海88 导航", query: "Fahrenheit88 Kuala Lumpur" }
+              { labelEn: "Fahrenheit88 KL", labelZh: "飞轮海88公寓", query: "Fahrenheit88 Kuala Lumpur" }
             ]
           }
         }
@@ -661,51 +657,56 @@
       {
         isoDate: "2026-12-13",
         pill: { en: "Day 5 (13 Dec)", zh: "第5天 (12月13日)" },
-        phase: { en: "Phase 2: Traffic-Free Kuala Lumpur", zh: "第二阶段：吉隆坡深度畅玩" },
+        phase: { en: "Phase 2: Kuala Lumpur (Car-Free)", zh: "第二阶段：吉隆坡畅玩（无车版）" },
         title: { en: "Day 5 · Sun, 13 Dec 2026", zh: "第5天 · 2026年12月13日（星期日）" },
-        route: { en: "Civic Heritage, Botanical Gardens & 99th-Floor Sky Dining", zh: "独立广场、湖滨植物园 ➔ 99楼高空晚餐 ➔ 水舞秀" },
+        route: { en: "Batu Caves ➔ Civic Heritage & Botanical Garden ➔ KLCC & Alva KL", zh: "黑风洞 ➔ 独立广场 & 植物园 ➔ 双子塔 & 99楼高空晚餐" },
         schedule: {
           morning: {
-            en: "Take the MRT 2 stops to Pasar Seni and walk along the riverbank to Dataran Merdeka (Merdeka Square), Sultan Abdul Samad Building, and River of Life. Cross the pedestrian connector bridge into Perdana Botanical Garden to see the Bamboo Playhouse and Sunken Garden.",
-            zh: "搭乘 MRT 至 Pasar Seni 站，沿河畔步行至「独立广场（Dataran Merdeka）」、苏丹阿都沙末大厦及「生命之河」。随后经行人天桥漫步进入「湖滨植物园（Perdana Botanical Garden）」，参观竹凉亭与下沉式花园。",
+            en: "<ul><li><strong>8:30 AM – Batu Caves:</strong> Book <strong>two standard 4-seater Grabs</strong> (~20 mins, ~RM 18–22/car) from Fahrenheit88 straight to <strong>Batu Caves</strong> to climb the 272 rainbow stairs before midday heat.</li><li><strong>10:30 AM – Dataran Merdeka &amp; Perdana Botanical Garden:</strong> Take <strong>two Grabs</strong> (~15–20 mins) directly to <strong>Dataran Merdeka (Merdeka Square)</strong>, <strong>Sultan Abdul Samad Building</strong>, and <strong>River of Life</strong>, then cross the pedestrian bridge into <strong>Perdana Botanical Garden</strong> (Bamboo Playhouse &amp; Sunken Garden).</li></ul>",
+            zh: "<ul><li><strong>上午 8:30 – 黑风洞：</strong>从飞轮海88预订<strong>两辆标准4座 Grab</strong>（约20分钟，每辆约 RM 18–22）直达<strong>黑风洞（Batu Caves）</strong>，趁早晨凉爽攀登272级彩虹天梯。</li><li><strong>上午 10:30 – 独立广场与湖滨植物园：</strong>搭<strong>两辆 Grab</strong>（约15–20分钟）前往<strong>独立广场（Dataran Merdeka）</strong>、苏丹阿都沙末大厦及<strong>生命之河</strong>，随后经行人天桥漫步进入<strong>湖滨植物园（Perdana Botanical Garden）</strong>参观竹凉亭与下沉式花园。</li></ul>",
+            tipEn: "Dress Code Reminder: Batu Caves strictly requires knees and shoulders to be covered for adults and older kids (younger kids exempt). Wearing long pants from the morning also sets you up for Alva KL tonight!",
+            tipZh: "着装提醒：黑风洞严格规定成人及大龄儿童必须遮盖膝盖与肩膀（幼童豁免）。早上直接穿长裤也能方便晚上前往 Alva KL 餐厅！",
             maps: [
+              { labelEn: "Batu Caves", labelZh: "黑风洞", query: "Batu Caves Selangor" },
               { labelEn: "Dataran Merdeka", labelZh: "独立广场", query: "Dataran Merdeka Kuala Lumpur" },
               { labelEn: "Perdana Botanical Garden", labelZh: "湖滨植物园", query: "Perdana Botanical Garden Kuala Lumpur" }
             ]
           },
           lunch: {
-            en: "<span class='tbc-tag'>TBC</span> Suria KLCC (reached via MRT back to Bukit Bintang and the 15-minute air-conditioned Pavilion–KLCC Pedestrian Skybridge).",
-            zh: "<span class='tbc-tag'>待定 (TBC)</span> 阳光广场（Suria KLCC）——搭 MRT 回武吉免登后，走全冷气室内行人天桥直达双子塔商场。",
+            en: "<span class='tbc-tag'>TBC</span> Take the Kajang Line MRT from Pasar Seni 2 stops back to Bukit Bintang and walk through the 15-minute air-conditioned <strong>Pavilion–KLCC Pedestrian Skybridge</strong> into <strong>Suria KLCC</strong>.",
+            zh: "<span class='tbc-tag'>待定 (TBC)</span> 从 Pasar Seni 搭 MRT 回武吉免登后，走15分钟全冷气室内行人天桥直达<strong>阳光广场（Suria KLCC）</strong>享用午餐。",
             maps: [
               { labelEn: "Suria KLCC", labelZh: "阳光广场 Suria KLCC", query: "Suria KLCC Kuala Lumpur" }
             ]
           },
           afternoon: {
-            en: "Shop inside Suria KLCC and step outside onto the lawns of KLCC Park for ground-level photos of the Petronas Twin Towers.",
-            zh: "在阳光广场逛街购物，并步入户外的「城中城公园（KLCC Park）」草坪，在最佳地面角度拍摄双子塔合影。",
+            en: "Browse <strong>Suria KLCC</strong> and step out onto the lawns of <strong>KLCC Park</strong> for ground-level photos of the Twin Towers. Walk back via the air-conditioned skybridge to Fahrenheit88 around 4:00 PM to rest and refresh before dinner.",
+            zh: "在阳光广场逛街购物，并步入户外的<strong>城中城公园（KLCC Park）</strong>草坪拍摄双子塔合影。下午约 4:00 沿冷气天桥走回飞轮海88公寓稍作休整，准备晚宴。",
+            tipEn: "Alva KL Dress Code: Smart casual is enforced for all ages—long pants/jeans and covered shoes are required (neat t-shirts are fine; no shorts or slippers).",
+            tipZh: "Alva KL 着装要求：全年龄段需穿商务休闲装（Smart Casual）——必须穿长裤/牛仔裤与包鞋（整洁的 T 恤可以，禁止短裤与拖鞋）。",
             maps: [
               { labelEn: "KLCC Park", labelZh: "城中城公园", query: "KLCC Park Kuala Lumpur" }
             ]
           },
           dinner: {
-            en: "Alva KL (99th Floor, Ascott Star KLCC) — sunset-to-night rooftop grill with front-row views of the illuminated Twin Towers (Reservation confirmed).",
-            zh: "Alva KL 高空餐厅（吉隆坡星级雅诗阁酒店 99楼）——在黄昏与夜幕交替之际享用烤肉大餐，近距离平视欣赏亮灯的国油双峰塔（已预订）。",
+            en: "<strong>Alva KL</strong> (99th Floor, Ascott Star KLCC) <span class='confirmed-tag'>Confirmed</span> — sunset-to-night rooftop grill with front-row views of the illuminated Twin Towers.",
+            zh: "<strong>Alva KL 高空餐厅</strong>（吉隆坡星级雅诗阁酒店 99楼）<span class='confirmed-tag'>已预订</span> — 黄昏至夜景时段享用烤肉大餐，平视欣赏亮灯的国油双峰塔。",
             maps: [
               { labelEn: "Alva KL (Ascott Star)", labelZh: "Alva KL 99楼餐厅", query: "Alva KL Ascott Star KLCC" }
             ]
           },
           night: {
-            en: "Walk back to the Suria KLCC esplanade for the 9:00 PM Lake Symphony musical water fountain and light show, then return to Fahrenheit88 via the air-conditioned skybridge walkway, skipping Sunday traffic.",
-            zh: "步行返回 Suria KLCC 户外湖畔，欣赏晚上 9:00 准点上演的「交响乐湖水舞秀（Lake Symphony）」声光喷泉。结束后沿冷气天桥走回飞轮海88公寓，完美避开周日晚大塞车。",
+            en: "Walk 7 minutes back to Suria KLCC esplanade for the <strong>9:00 PM Lake Symphony</strong> musical water fountain show, then walk back to Fahrenheit88 via the air-conditioned skybridge walkway, completely skipping Sunday traffic.",
+            zh: "步行7分钟回到 Suria KLCC 户外湖畔，欣赏晚上 <strong>9:00 交响乐湖水舞秀（Lake Symphony）</strong>声光喷泉，随后沿冷气天桥走回飞轮海88公寓，避开周日晚塞车。",
             maps: [
               { labelEn: "KLCC Lake Symphony", labelZh: "KLCC 交响乐湖", query: "Lake Symphony Suria KLCC" }
             ]
           },
-          accommodation: {
-            en: "<strong>Fahrenheit88 | 3BR Huge & Cozy | Prime Location</strong> (Night 3).",
-            zh: "<strong>飞轮海88公寓（Fahrenheit88 三卧）</strong>（第3晚）。",
+          stay: {
+            en: "<strong>Fahrenheit88 | 3BR Huge &amp; Cozy | Prime Location</strong> (Night 3 of 4).",
+            zh: "<strong>飞轮海88公寓（Fahrenheit88 · 3卧房）</strong>（第3晚）。",
             maps: [
-              { labelEn: "Fahrenheit88 KL", labelZh: "飞轮海88 导航", query: "Fahrenheit88 Kuala Lumpur" }
+              { labelEn: "Fahrenheit88 KL", labelZh: "飞轮海88公寓", query: "Fahrenheit88 Kuala Lumpur" }
             ]
           }
         }
@@ -713,46 +714,48 @@
       {
         isoDate: "2026-12-14",
         pill: { en: "Day 6 (14 Dec)", zh: "第6天 (12月14日)" },
-        phase: { en: "Phase 2: Traffic-Free Kuala Lumpur", zh: "第二阶段：吉隆坡深度畅玩" },
+        phase: { en: "Phase 2: Kuala Lumpur (Car-Free)", zh: "第二阶段：吉隆坡畅玩（无车版）" },
         title: { en: "Day 6 · Mon, 14 Dec 2026", zh: "第6天 · 2026年12月14日（星期一）" },
-        route: { en: "KidZania All-Day & Jalan Alor Night Feast", zh: "KidZania 趣志家全天 ➔ 武吉免登购物 & 阿罗街" },
+        route: { en: "KidZania All-Day & Jalan Alor Night Feast", zh: "KidZania 趣志家全天 ➔ 阿罗街美食 & 商圈夜逛" },
         schedule: {
           morning: {
-            en: "Take a direct MRT ride from Bukit Bintang to Mutiara Damansara Station (or a 20-minute drive) to KidZania Kuala Lumpur for the kids' career simulation session.",
-            zh: "从武吉免登搭乘 MRT 加影线地铁直达珍珠白沙罗站（Mutiara Damansara，或自驾约20分钟），前往「吉隆坡 KidZania 趣志家」开启儿童职业体验。",
+            en: "Take the <strong>Kajang Line MRT direct from Bukit Bintang to Mutiara Damansara Station</strong> (~25 mins, zero transfers) or book <strong>two standard 4-seater Grabs</strong> to <strong>KidZania Kuala Lumpur</strong> (opens at 10:00 AM).",
+            zh: "从武吉免登搭乘 <strong>MRT 加影线直达珍珠白沙罗站（Mutiara Damansara）</strong>（约25分钟，无需换乘）或预订<strong>两辆4座 Grab</strong> 前往<strong>吉隆坡 KidZania 趣志家</strong>（10:00 AM 开门）。",
+            tipEn: "Footwear Check: Kids must wear covered shoes and socks for KidZania activities; adults are allowed in slippers (though indoor A/C is chilly).",
+            tipZh: "鞋履提示：儿童参加 KidZania 活动必须穿包鞋与袜子；成人可穿拖鞋（但室内冷气较冷）。",
             maps: [
               { labelEn: "KidZania Kuala Lumpur", labelZh: "吉隆坡 KidZania", query: "KidZania Kuala Lumpur" }
             ]
           },
           lunch: {
-            en: "<span class='tbc-tag'>TBC</span> Inside KidZania / The Curve mall area.",
-            zh: "<span class='tbc-tag'>待定 (TBC)</span> 于 KidZania 园区内或邻近的 The Curve 商场用餐。",
+            en: "<span class='tbc-tag'>TBC</span> Inside KidZania or next door at <strong>The Curve</strong> mall.",
+            zh: "<span class='tbc-tag'>待定 (TBC)</span> 于 KidZania 园区内或邻近的 <strong>The Curve</strong> 商场用餐。",
             maps: []
           },
           afternoon: {
-            en: "Continue career role-play activities at KidZania (pilots, firefighters, chefs, and more) until late afternoon, then return to Bukit Bintang.",
-            zh: "继续在 KidZania 体验飞行员、消防员、厨师等趣味职业模拟至傍晚，随后返回武吉免登。",
+            en: "Continue career role-play sessions at KidZania (pilots, firefighters, chefs, and more) until closing (~5:00–6:00 PM), then return to Bukit Bintang via direct MRT or two Grabs.",
+            zh: "继续在 KidZania 体验飞行员、消防员、厨师等趣味职业模拟至傍晚闭园（约 5:00–6:00 PM），随后搭直达 MRT 或两辆 Grab 返回武吉免登。",
             maps: []
           },
           dinner: {
-            en: "Jalan Alor Food Street — open-air local feast of barbecued chicken wings, satay, and grilled seafood.",
-            zh: "阿罗街美食大排档（Jalan Alor）——品尝著名的烤鸡翅、沙爹肉串以及碳烤魔鬼鱼等道地风味。",
+            en: "<strong>Jalan Alor Food Street</strong> (5-minute walk from Fahrenheit88) for BBQ chicken wings, satay, and grilled seafood.",
+            zh: "<strong>阿罗街美食大排档（Jalan Alor）</strong>（距离飞轮海88步行5分钟）品尝著名的烤鸡翅、沙爹肉串以及碳烤海鲜。",
             maps: [
               { labelEn: "Jalan Alor Food Street", labelZh: "阿罗街美食街", query: "Jalan Alor Food Street Kuala Lumpur" }
             ]
           },
           night: {
-            en: "Evening retail shopping at Pavilion KL / Fahrenheit88 before walking straight back up to the condo unit.",
+            en: "Evening retail shopping at <strong>Pavilion KL / Fahrenheit88</strong> before walking straight back up to your condo unit.",
             zh: "在巴比伦广场（Pavilion KL）及飞轮海88进行晚间购物血拼，之后轻松步行返回公寓单位休息。",
             maps: [
-              { labelEn: "Fahrenheit88 KL", labelZh: "飞轮海88", query: "Fahrenheit88 Kuala Lumpur" }
+              { labelEn: "Pavilion KL", labelZh: "巴比伦广场", query: "Pavilion Kuala Lumpur" }
             ]
           },
-          accommodation: {
-            en: "<strong>Fahrenheit88 | 3BR Huge & Cozy | Prime Location</strong> (Night 4 · Checkout Tue 12:00 PM).",
-            zh: "<strong>飞轮海88公寓（Fahrenheit88 三卧）</strong>（第4晚 · 周二中午 12:00 退房）。",
+          stay: {
+            en: "<strong>Fahrenheit88 | 3BR Huge &amp; Cozy | Prime Location</strong> (Night 4 of 4 · Check-out tomorrow by 12:00 PM).",
+            zh: "<strong>飞轮海88公寓（Fahrenheit88 · 3卧房）</strong>（第4晚 · 明日中午 12:00 前退房）。",
             maps: [
-              { labelEn: "Fahrenheit88 KL", labelZh: "飞轮海88 导航", query: "Fahrenheit88 Kuala Lumpur" }
+              { labelEn: "Fahrenheit88 KL", labelZh: "飞轮海88公寓", query: "Fahrenheit88 Kuala Lumpur" }
             ]
           }
         }
@@ -760,48 +763,43 @@
       {
         isoDate: "2026-12-15",
         pill: { en: "Day 7 (15 Dec)", zh: "第7天 (12月15日)" },
-        phase: { en: "Phase 3: The Highway South", zh: "第三阶段：南下返程" },
+        phase: { en: "Phase 3: Johor Bahru & Return", zh: "第三阶段：南下新山与返程" },
         title: { en: "Day 7 · Tue, 15 Dec 2026", zh: "第7天 · 2026年12月15日（星期二）" },
-        route: { en: "Mitsui Outlet Park ➔ Seremban ➔ Johor Bahru", zh: "三井奥特莱斯 ➔ 芙蓉招牌烧蟹 ➔ 新山（JB）" },
+        route: { en: "Kuala Lumpur ➔ Mount Austin, Johor Bahru", zh: "吉隆坡 ➔ 新山 Mount Austin" },
         schedule: {
           morning: {
-            en: "Complete condo self-checkout, load luggage into the car, and drive south (approx. 45 minutes) to Mitsui Outlet Park KLIA Sepang for discounted fashion and sportswear shopping.",
-            zh: "办理公寓自助退房并将行李装车，向南行驶约45分钟前往雪邦机场区的「三井奥特莱斯（Mitsui Outlet Park）」选购折扣服饰与运动品牌。",
-            maps: [
-              { labelEn: "Mitsui Outlet Park KLIA", labelZh: "三井奥特莱斯", query: "Mitsui Outlet Park KLIA Sepang" }
-            ]
+            en: "Enjoy a relaxed morning doing final shopping at <strong>Pavilion KL / Fahrenheit88</strong>, pack up, and complete condo check-out by <strong>12:00 PM</strong>.",
+            zh: "早上在巴比伦广场 / 飞轮海88轻松进行最后采购并整理行李，<strong>中午 12:00 前</strong>办理公寓退房。",
+            maps: []
           },
           lunch: {
-            en: "Seremban Seafood Market Restaurant or Restoran Hong Kee for legendary Seremban Baked Crabs, plus freshly baked buns from Empayar Seremban Siew Pow for the road.",
-            zh: "芙蓉「芙蓉烧蟹海鲜村」或「鸿记烧蟹」享用招牌芙蓉烧蟹，离开前顺道到「芙蓉烧包城」购买现烤酥皮叉烧包作为路上点心。",
-            maps: [
-              { labelEn: "Seremban Seafood Market", labelZh: "芙蓉烧蟹海鲜村", query: "Seremban Seafood Village" },
-              { labelEn: "Empayar Seremban Siew Pow", labelZh: "芙蓉烧包城", query: "Empayar Seremban Siew Pow" }
-            ]
+            en: "<span class='tbc-tag'>TBC</span> Lunch at Pavilion KL or Fahrenheit88 before meeting your booked <strong>KL ➔ JB transport</strong>.",
+            zh: "<span class='tbc-tag'>待定 (TBC)</span> 于巴比伦广场或飞轮海88享用午餐，随后搭乘已预订的<strong>吉隆坡 ➔ 新山专车</strong>。",
+            maps: []
           },
           afternoon: {
-            en: "Hop back onto the North-South Expressway (E2) and drive south for approx. 3 hours down to Johor Bahru.",
-            zh: "重新驶入南北大道（E2），一路舒适南下约3小时开往新山（Johor Bahru）。",
+            en: "Board your booked <strong>KL ➔ JB private transfer</strong> down the North-South Expressway (approx. 3.5–4 hours) straight to <strong>Mount Austin, Johor Bahru</strong>.",
+            zh: "乘坐已预订的<strong>吉隆坡 ➔ 新山包车</strong>沿南北大道南下（约3.5–4小时）直达<strong>新山 Mount Austin</strong>。",
             maps: []
           },
           dinner: {
-            en: "Haidilao Hot Pot (Johor Bahru).",
-            zh: "新山「海底捞火锅（Haidilao）」。",
+            en: "<strong>Haidilao Hot Pot</strong> — Take <strong>two standard 4-seater Grabs</strong> (5–10 mins) from Mount Austin to <strong>Haidilao at Toppen Shopping Centre / AEON Mall Tebrau City</strong>.",
+            zh: "<strong>海底捞火锅（Haidilao）</strong> — 从 Mount Austin 搭乘<strong>两辆4座 Grab</strong>（约5–10分钟）前往 <strong>Toppen 购物中心 / AEON Tebrau 广场</strong>的海底捞享用晚餐。",
             maps: [
-              { labelEn: "Haidilao Johor Bahru", labelZh: "新山海底捞", query: "Haidilao Johor Bahru" }
+              { labelEn: "Haidilao Toppen / Tebrau", labelZh: "海底捞 Toppen / Tebrau", query: "Haidilao Toppen Shopping Centre Johor Bahru" }
             ]
           },
           night: {
-            en: "Self-check in at the Mount Austin homestay (grey keybox on left pillar, lock code <strong>2545</strong> for main door key and autogate remote) and enjoy a restful evening.",
-            zh: "抵达新山茂奥斯汀民宿办理自助入住（左侧柱子灰色密码盒，密码 <strong>2545</strong>，内有大门钥匙及自动门遥控器），好好休息。",
+            en: "Complete self-check-in at your Mount Austin accommodation and rest for the night.",
+            zh: "办理 Mount Austin 住宿自助入住手续，好好休息养精蓄锐。",
             maps: []
           },
-          accommodation: {
-            en: "<strong>No. 24, Jalan Mutiara Emas 9/21, Taman Mount Austin, 81100 Johor Bahru</strong> · Grey keybox on left pillar (Code: <strong>2545</strong>).",
-            zh: "<strong>新山茂奥斯汀民宿（No. 24, Jalan Mutiara Emas 9/21, Taman Mount Austin）</strong> · 左侧柱子灰色密码盒（密码：<strong>2545</strong>）。",
+          stay: {
+            en: "<strong>No. 24, Jalan Mutiara Emas 9/21, Taman Mount Austin, 81100 Johor Bahru</strong><br>Self check-in: Grey keybox on left pillar · Lock Code: <strong>2545</strong> (main door key &amp; autogate remote inside).",
+            zh: "<strong>No. 24, Jalan Mutiara Emas 9/21, Taman Mount Austin, 81100 Johor Bahru</strong><br>自助入住：左侧柱子灰色钥匙盒 · 密码：<strong>2545</strong>（内有大门钥匙与电动门遥控器）。",
             maps: [
-              { labelEn: "Google Maps Pin", labelZh: "Google 地图导航", url: "https://maps.app.goo.gl/UKCtp6aQ9Pp3CruL9?g_st=ic" },
-              { labelEn: "Waze Pin", labelZh: "Waze 导航", url: "https://waze.com/ul/hw23bc8yw4" }
+              { labelEn: "Google Maps (JB Stay)", labelZh: "Google 地图（新山住宿）", directUrl: "https://maps.app.goo.gl/UKCtp6aQ9Pp3CruL9?g_st=ic" },
+              { labelEn: "Waze (JB Stay)", labelZh: "Waze 导航（新山住宿）", directUrl: "https://waze.com/ul/hw23bc8yw4" }
             ]
           }
         }
@@ -809,52 +807,51 @@
       {
         isoDate: "2026-12-16",
         pill: { en: "Day 8 (16 Dec)", zh: "第8天 (12月16日)" },
-        phase: { en: "Phase 3: The Highway South", zh: "第三阶段：南下返程" },
+        phase: { en: "Phase 3: Johor Bahru & Return", zh: "第三阶段：南下新山与返程" },
         title: { en: "Day 8 · Wed, 16 Dec 2026", zh: "第8天 · 2026年12月16日（星期三）" },
-        route: { en: "Johor Bahru Free & Easy ➔ Singapore", zh: "新山自由行 ➔ 返回新加坡" },
+        route: { en: "Mount Austin Dim Sum ➔ 12:00 PM Return to Singapore", zh: "Mount Austin 点心早餐 ➔ 中午 12:00 专车返回新加坡" },
         schedule: {
           morning: {
-            en: "Explore the historic downtown grid of JB. Free and easy.",
-            zh: "游览新山历史老城区，自由活动（Free and easy）。",
+            en: "<strong>9:00 AM Dim Sum Breakfast</strong> in Mount Austin at <strong>Gim Cheng Dim Sum (锦成点心)</strong> or <strong>D'Shanghai Dim Sum (大上海点心)</strong> (~5 mins by two 4-seater Grabs, ~RM 6–8/car). Return to pack up, place the main door key and autogate remote back into the <strong>grey keybox (Code: 2545)</strong>, and be ready at the gate for your <strong>12:00 PM pickup</strong>.",
+            zh: "<strong>上午 9:00 点心早餐：</strong>搭乘两辆4座 Grab（约5分钟，每辆约 RM 6–8）前往 Mount Austin 著名的<strong>锦成点心（Gim Cheng）</strong>或<strong>大上海点心（D'Shanghai）</strong>享用早茶。返回收拾行李，将大门钥匙与电动门遥控器放回<strong>灰色钥匙盒（密码：2545）</strong>，准时在门口等候 <strong>12:00 PM 接送专车</strong>。",
             maps: [
-              { labelEn: "Jalan Tan Hiok Nee (JB)", labelZh: "新山陈旭年文化街", query: "Jalan Tan Hiok Nee Johor Bahru" }
+              { labelEn: "Gim Cheng Dim Sum", labelZh: "锦成点心", query: "Restoran Gim Cheng Mount Austin Johor Bahru" },
+              { labelEn: "D'Shanghai Dim Sum", labelZh: "大上海点心", query: "D'Shanghai Dim Sum Mount Austin Johor Bahru" }
             ]
           },
           lunch: {
-            en: "<span class='tbc-tag'>TBC</span> Free and easy in Johor Bahru.",
-            zh: "<span class='tbc-tag'>待定 (TBC)</span> 新山自由用餐。",
+            en: "<span class='tbc-tag'>TBC</span> Back in Singapore after crossing the border (or takeaway snacks from Mount Austin before the 12:00 PM pickup).",
+            zh: "<span class='tbc-tag'>待定 (TBC)</span> 过关返回新加坡后享用午餐（或于 12:00 PM 上车前在 Mount Austin 打包点心小吃）。",
             maps: []
           },
           afternoon: {
-            en: "Explore the historic downtown grid of JB. Free and easy.",
-            zh: "继续在旧城区或商场悠闲逛街，自由活动（Free and easy）。",
+            en: "<strong>12:00 PM Cross-Border Return to Singapore:</strong> Private booked transport picks up the family right at your Mount Austin doorstep and drives straight through customs back to Singapore.",
+            zh: "<strong>中午 12:00 跨境返回新加坡：</strong>已预订的跨境专车直接到 Mount Austin 门口接载全家，一路通关送回新加坡。",
             maps: []
           },
           dinner: {
-            en: "<span class='tbc-tag'>TBC</span> Dinner in Johor Bahru or back in Singapore.",
-            zh: "<span class='tbc-tag'>待定 (TBC)</span> 于新山或返回新加坡后享用晚餐。",
+            en: "<span class='tbc-tag'>TBC</span> Dinner back home in Singapore.",
+            zh: "<span class='tbc-tag'>待定 (TBC)</span> 返回新加坡享用晚餐。",
             maps: []
           },
           night: {
-            en: "Check live traffic cameras (via Checkpoint.sg) to see whether the Woodlands Causeway or Tuas Second Link is clearer, then drive back across the border into Singapore.",
-            zh: "查看 Checkpoint.sg 实时关卡路况，对比新柔长堤与大士第二通道的车流情况，避开拥堵时段驾车安全返回新加坡。",
+            en: "Unpack, rest, and wrap up the 2026 family trip!",
+            zh: "整理行李好好休息，圆满结束 2026 家庭之旅！",
             maps: []
           },
-          accommodation: {
-            en: "<strong>Home Sweet Home (Singapore)</strong> 🇸🇬",
-            zh: "<strong>温暖的家（新加坡）</strong> 🇸🇬",
+          stay: {
+            en: "<strong>Home Sweet Home (Singapore)</strong>.",
+            zh: "<strong>温馨的家（新加坡）</strong>。",
             maps: []
           }
         }
       }
     ];
 
-    // State
     let currentLang = localStorage.getItem("kwaTripLang") === "zh" ? "zh" : "en";
     let currentDayIndex = 0;
     let todayMatchedIndex = -1;
 
-    // Detect if today's local date matches any trip day (YYYY-MM-DD)
     function detectTodayIndex() {
       const now = new Date();
       const year = now.getFullYear();
@@ -865,7 +862,7 @@
     }
 
     function buildMapUrl(mapObj) {
-      if (mapObj.url) return mapObj.url;
+      if (mapObj.directUrl) return mapObj.directUrl;
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapObj.query)}`;
     }
 
@@ -873,17 +870,14 @@
       const strings = uiStrings[currentLang];
       const day = tripData[currentDayIndex];
 
-      // Body class for larger Chinese typography
       document.body.classList.toggle("lang-zh", currentLang === "zh");
       document.documentElement.lang = currentLang === "zh" ? "zh-Hans" : "en";
 
-      // Header & Buttons
       document.getElementById("appTitle").textContent = strings.appTitle;
       document.getElementById("langToggle").textContent = strings.toggleBtn;
       document.getElementById("prevDayBtn").textContent = strings.prevDay;
       document.getElementById("nextDayBtn").textContent = strings.nextDay;
 
-      // Today banner (only shows during trip dates when viewing a different day)
       const todayBanner = document.getElementById("todayBanner");
       if (todayMatchedIndex !== -1 && currentDayIndex !== todayMatchedIndex) {
         document.getElementById("todayBannerText").textContent = strings.todayBanner;
@@ -893,7 +887,6 @@
         todayBanner.classList.remove("visible");
       }
 
-      // Render Date Pills
       const dateNav = document.getElementById("dateNav");
       dateNav.innerHTML = "";
       tripData.forEach((item, idx) => {
@@ -904,39 +897,34 @@
         dateNav.appendChild(btn);
       });
 
-      // Scroll active pill into view smoothly
       const activePill = dateNav.children[currentDayIndex];
       if (activePill) {
         activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }
 
-      // Day Header Info
       document.getElementById("phaseBadge").textContent = day.phase[currentLang];
       document.getElementById("dayTitle").textContent = day.title[currentLang];
       document.getElementById("dayRoute").textContent = day.route[currentLang];
 
-      // Two-Column Schedule Rows
       const scheduleCard = document.getElementById("scheduleCard");
       scheduleCard.innerHTML = "";
 
-      const slotOrder = ["morning", "lunch", "afternoon", "dinner", "night", "accommodation"];
+      const slotOrder = ["morning", "lunch", "afternoon", "dinner", "night", "stay"];
       slotOrder.forEach(slotKey => {
         const slotMeta = strings.slots[slotKey];
         const slotContent = day.schedule[slotKey];
         if (!slotContent) return;
 
         const isMeal = slotKey === "lunch" || slotKey === "dinner";
-        const isStay = slotKey === "accommodation";
+        const isStay = slotKey === "stay";
 
         const row = document.createElement("div");
         row.className = "schedule-row" + (isMeal ? " is-meal" : "") + (isStay ? " is-stay" : "");
 
-        // Left Column
         const colLeft = document.createElement("div");
         colLeft.className = "col-left";
         colLeft.innerHTML = `<span class="slot-icon">${slotMeta.icon}</span><span>${slotMeta.label}</span>`;
 
-        // Right Column
         const colRight = document.createElement("div");
         colRight.className = "col-right";
 
@@ -945,7 +933,6 @@
         textDiv.innerHTML = slotContent[currentLang];
         colRight.appendChild(textDiv);
 
-        // Optional Tip Box
         const tipText = currentLang === "zh" ? slotContent.tipZh : slotContent.tipEn;
         if (tipText) {
           const tipDiv = document.createElement("div");
@@ -954,7 +941,6 @@
           colRight.appendChild(tipDiv);
         }
 
-        // Optional One-Tap Map Links
         if (slotContent.maps && slotContent.maps.length > 0) {
           const mapsContainer = document.createElement("div");
           mapsContainer.className = "map-links";
@@ -976,7 +962,6 @@
         scheduleCard.appendChild(row);
       });
 
-      // Bottom Prev / Next State
       document.getElementById("prevDayBtn").disabled = currentDayIndex === 0;
       document.getElementById("nextDayBtn").disabled = currentDayIndex === tripData.length - 1;
     }
@@ -987,7 +972,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Event Listeners
     document.getElementById("langToggle").addEventListener("click", () => {
       currentLang = currentLang === "en" ? "zh" : "en";
       localStorage.setItem("kwaTripLang", currentLang);
@@ -1006,7 +990,6 @@
       if (todayMatchedIndex !== -1) selectDay(todayMatchedIndex);
     });
 
-    // Initialize
     todayMatchedIndex = detectTodayIndex();
     currentDayIndex = todayMatchedIndex !== -1 ? todayMatchedIndex : 0;
     renderApp();
